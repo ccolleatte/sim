@@ -45,35 +45,12 @@ io.engine.on('connection_error', (err) => {
 })
 
 io.on('connection', (socket: AuthenticatedSocket) => {
-  logger.info(`New socket connection: ${socket.id}`)
+  // Log connection count every 100 connections to reduce logging overhead
+  if (io.engine.clientsCount % 100 === 0) {
+    logger.info(`Active WebSocket connections: ${io.engine.clientsCount}`)
+  }
 
   setupAllHandlers(socket, roomManager)
-})
-
-httpServer.on('request', (req, res) => {
-  logger.info(`🌐 HTTP Request: ${req.method} ${req.url}`, {
-    method: req.method,
-    url: req.url,
-    userAgent: req.headers['user-agent'],
-    origin: req.headers.origin,
-    host: req.headers.host,
-    timestamp: new Date().toISOString(),
-  })
-})
-
-io.engine.on('connection_error', (err) => {
-  logger.error('❌ Engine.IO Connection error:', {
-    code: err.code,
-    message: err.message,
-    context: err.context,
-    req: err.req
-      ? {
-          url: err.req.url,
-          method: err.req.method,
-          headers: err.req.headers,
-        }
-      : 'No request object',
-  })
 })
 
 const PORT = Number(env.PORT || env.SOCKET_PORT || 3002)

@@ -4,14 +4,14 @@
   "private": true,
   "license": "Apache-2.0",
   "engines": {
-    "bun": ">=1.2.13",
+    "bun": ">=1.4.0",
     "node": ">=20.0.0"
   },
   "scripts": {
     "dev": "next dev --port 3000",
     "dev:webpack": "next dev --webpack",
-    "dev:sockets": "bun run socket/index.ts",
-    "dev:full": "concurrently -n \"App,Realtime\" -c \"cyan,magenta\" \"bun run dev\" \"bun run dev:sockets\"",
+    "dev:sockets": "bun --max-old-space-size=2048 run socket/index.ts",
+    "dev:full": "concurrently -n \"App,Realtime\" -c \"cyan,magenta\" --kill-others-on-fail \"bun --max-old-space-size=2048 run dev\" \"bun --max-old-space-size=2048 run dev:sockets\"",
     "build": "next build",
     "start": "next start",
     "prepare": "cd ../.. && bun husky",

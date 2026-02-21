@@ -38,7 +38,7 @@ export function createSocketIOServer(httpServer: HttpServer): Server {
       allowedHeaders: ['Content-Type', 'Authorization', 'Cookie', 'socket.io'],
       credentials: true, // Enable credentials to accept cookies
     },
-    transports: ['websocket', 'polling'], // WebSocket first, polling as fallback
+    transports: ['websocket'], // WebSocket only (polling disabled to reduce connection churn + memory leak)
     allowEIO3: true, // Keep legacy support for compatibility
     pingTimeout: 60000, // Back to original conservative setting
     pingInterval: 25000, // Back to original interval
@@ -54,7 +54,7 @@ export function createSocketIOServer(httpServer: HttpServer): Server {
 
   logger.info('Socket.IO server configured with:', {
     allowedOrigins: allowedOrigins.length,
-    transports: ['websocket', 'polling'],
+    transports: ['websocket'],
     pingTimeout: 60000,
     pingInterval: 25000,
     maxHttpBufferSize: 1e6,
